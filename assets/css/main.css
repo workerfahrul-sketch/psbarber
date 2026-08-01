@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  /* ===== COLOR TOKEN ===== */
+  --color-primary: #111111;
+  --color-primary-light: #1C1C1C;
+  --color-primary-dark: #0A0A0A;
+
+  --color-secondary: #F6F1E7;
+
+  --color-gold-50: #FAF3DE;
+  --color-gold-100: #F1E1A6;
+  --color-gold-300: #DDBB55;
+  --color-gold: #C9A227;
+  --color-gold-600: #A9861E;
+  --color-gold-900: #5C4A11;
+
+  --color-background: #0E0E0E;
+  --color-background-elevated: #161616;
+
+  --color-text: #F5F5F5;
+  --color-text-muted: #B9B9B9;
+
+  --color-gray: #7A7A7A;
+  --color-gray-dark: #4A4A4A;
+
+  /* ===== FONT FAMILY =====
+     Satu keluarga font (Inter) untuk semua peran — lebih jelas & mudah
+     dibaca, dan mengurangi jumlah font request (baik untuk performance). */
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-accent: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* ===== FONT SIZE (Heading & Body Scale) ===== */
+  --text-display-xl: 4.5rem;
+  --text-display-xl--line-height: 1.05;
+  --text-display-lg: 3.5rem;
+  --text-display-lg--line-height: 1.1;
+  --text-h1: 2.75rem;
+  --text-h1--line-height: 1.15;
+  --text-h2: 2.25rem;
+  --text-h2--line-height: 1.2;
+  --text-h3: 1.75rem;
+  --text-h3--line-height: 1.25;
+  --text-h4: 1.375rem;
+  --text-h4--line-height: 1.3;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.7;
+  --text-body: 1rem;
+  --text-body--line-height: 1.7;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.6;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.5;
+
+  /* ===== SPACING (tambahan token section padding) ===== */
+  --spacing-18: 4.5rem;
+  --spacing-22: 5.5rem;
+  --spacing-30: 7.5rem;
+
+  /* ===== BORDER RADIUS ===== */
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-lg: 16px;
+
+  /* ===== SHADOW ===== */
+  --shadow-soft: 0 4px 20px -4px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 8px 30px -8px rgba(0, 0, 0, 0.45);
+  --shadow-gold-glow: 0 0 0 1px rgba(201, 162, 39, 0.4), 0 8px 24px -8px rgba(201, 162, 39, 0.25);
+
+  /* ===== CONTAINER WIDTH ===== */
+  --width-narrow: 768px;
+  --width-content: 1280px;
+  --width-wide: 1440px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-text font-sans;
+  }
+
+  /* Focus state konsisten & kontras tinggi di atas dark background */
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Hormati preferensi reduce motion pengguna */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Skip to content link */
+  .skip-link {
+    @apply fixed left-4 top-4 z-[100] -translate-y-24 rounded bg-gold px-4 py-2 text-body-sm font-medium text-primary-dark transition-transform duration-200 focus:translate-y-0;
+  }
+}
